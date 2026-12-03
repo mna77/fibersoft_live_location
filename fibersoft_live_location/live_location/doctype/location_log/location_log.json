@@ -1,0 +1,249 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "field_employee",
+  "duty_session",
+  "recorded_at",
+  "received_at",
+  "cb1",
+  "latitude",
+  "longitude",
+  "accuracy",
+  "altitude",
+  "cb2",
+  "speed_kmh",
+  "heading",
+  "distance_m",
+  "activity",
+  "cb3",
+  "battery",
+  "is_charging",
+  "network",
+  "is_mock",
+  "is_valid",
+  "reject_reason",
+  "source",
+  "client_uuid"
+ ],
+ "fields": [
+  {
+   "fieldname": "field_employee",
+   "fieldtype": "Link",
+   "idx": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Field Employee",
+   "options": "Field Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "duty_session",
+   "fieldtype": "Link",
+   "idx": 2,
+   "label": "Duty Session",
+   "options": "Duty Session",
+   "search_index": 1
+  },
+  {
+   "fieldname": "recorded_at",
+   "fieldtype": "Datetime",
+   "idx": 3,
+   "in_list_view": 1,
+   "label": "Recorded At",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "received_at",
+   "fieldtype": "Datetime",
+   "idx": 4,
+   "label": "Received At"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "idx": 6,
+   "in_list_view": 1,
+   "label": "Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "idx": 7,
+   "in_list_view": 1,
+   "label": "Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "accuracy",
+   "fieldtype": "Float",
+   "idx": 8,
+   "label": "Accuracy (m)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "altitude",
+   "fieldtype": "Float",
+   "idx": 9,
+   "label": "Altitude (m)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 10
+  },
+  {
+   "fieldname": "speed_kmh",
+   "fieldtype": "Float",
+   "idx": 11,
+   "label": "Speed (km/h)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "heading",
+   "fieldtype": "Float",
+   "idx": 12,
+   "label": "Heading",
+   "precision": "0"
+  },
+  {
+   "fieldname": "distance_m",
+   "fieldtype": "Float",
+   "idx": 13,
+   "label": "Distance From Previous (m)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "activity",
+   "fieldtype": "Select",
+   "idx": 14,
+   "label": "Activity",
+   "options": "Moving\nStationary"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break",
+   "idx": 15
+  },
+  {
+   "fieldname": "battery",
+   "fieldtype": "Int",
+   "idx": 16,
+   "label": "Battery %"
+  },
+  {
+   "fieldname": "is_charging",
+   "fieldtype": "Check",
+   "idx": 17,
+   "label": "Charging"
+  },
+  {
+   "fieldname": "network",
+   "fieldtype": "Data",
+   "idx": 18,
+   "label": "Network"
+  },
+  {
+   "fieldname": "is_mock",
+   "fieldtype": "Check",
+   "idx": 19,
+   "label": "Fake GPS"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_valid",
+   "fieldtype": "Check",
+   "idx": 20,
+   "label": "Valid"
+  },
+  {
+   "fieldname": "reject_reason",
+   "fieldtype": "Data",
+   "idx": 21,
+   "label": "Reject Reason"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "idx": 22,
+   "label": "Source"
+  },
+  {
+   "fieldname": "client_uuid",
+   "fieldtype": "Data",
+   "idx": 23,
+   "label": "Client UUID",
+   "unique": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Location Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Supervisor",
+   "share": 0
+  },
+  {
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Field Sales User",
+   "share": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "recorded_at",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

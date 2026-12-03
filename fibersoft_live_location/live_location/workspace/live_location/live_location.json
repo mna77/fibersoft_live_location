@@ -1,0 +1,267 @@
+{
+ "doctype": "Workspace",
+ "name": "Live Location",
+ "label": "Live Location",
+ "title": "Live Location",
+ "module": "Live Location",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "map",
+ "sequence_id": 30.0,
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Live Location</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Live Map\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Field Force 360\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Field Employees\", \"col\": 4}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customer Visits\", \"col\": 4}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Visit Plans\", \"col\": 4}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Alerts\", \"col\": 4}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Masters & Reports</b></span>\", \"col\": 12}}, {\"id\": \"c0\", \"type\": \"card\", \"data\": {\"card_name\": \"Tracking\", \"col\": 4}}, {\"id\": \"c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers & Visits\", \"col\": 4}}, {\"id\": \"c2\", \"type\": \"card\", \"data\": {\"card_name\": \"Territory\", \"col\": 4}}, {\"id\": \"c3\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports & Setup\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "label": "Live Map",
+   "type": "Page",
+   "link_to": "live-map",
+   "color": "Blue"
+  },
+  {
+   "label": "Field Force 360",
+   "type": "Report",
+   "link_to": "Field Force 360",
+   "doc_view": "",
+   "color": "Green"
+  },
+  {
+   "label": "Field Employees",
+   "type": "DocType",
+   "link_to": "Field Employee",
+   "doc_view": "List",
+   "color": "Grey"
+  },
+  {
+   "label": "Customer Visits",
+   "type": "DocType",
+   "link_to": "Customer Visit",
+   "doc_view": "List",
+   "color": "Purple"
+  },
+  {
+   "label": "Visit Plans",
+   "type": "DocType",
+   "link_to": "Visit Plan",
+   "doc_view": "List",
+   "color": "Orange"
+  },
+  {
+   "label": "Alerts",
+   "type": "DocType",
+   "link_to": "Field Alert",
+   "doc_view": "List",
+   "color": "Red",
+   "stats_filter": "[[\"Field Alert\", \"status\", \"=\", \"Open\", false]]"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Tracking",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 4,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": null
+  },
+  {
+   "type": "Link",
+   "label": "Field Employee",
+   "link_type": "DocType",
+   "link_to": "Field Employee",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Duty Session",
+   "link_type": "DocType",
+   "link_to": "Duty Session",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Location Log",
+   "link_type": "DocType",
+   "link_to": "Location Log",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Field Alert",
+   "link_type": "DocType",
+   "link_to": "Field Alert",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Customers & Visits",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 3,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": null
+  },
+  {
+   "type": "Link",
+   "label": "Customer Visit",
+   "link_type": "DocType",
+   "link_to": "Customer Visit",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Visit Plan",
+   "link_type": "DocType",
+   "link_to": "Visit Plan",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Customer",
+   "link_type": "DocType",
+   "link_to": "Customer",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Territory",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 3,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": null
+  },
+  {
+   "type": "Link",
+   "label": "Geo Zone",
+   "link_type": "DocType",
+   "link_to": "Geo Zone",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Territory",
+   "link_type": "DocType",
+   "link_to": "Territory",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Sales Person",
+   "link_type": "DocType",
+   "link_to": "Sales Person",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Card Break",
+   "label": "Reports & Setup",
+   "hidden": 0,
+   "is_query_report": 0,
+   "link_count": 2,
+   "onboard": 0,
+   "link_type": "DocType",
+   "link_to": null
+  },
+  {
+   "type": "Link",
+   "label": "Field Force 360",
+   "link_type": "Report",
+   "link_to": "Field Force 360",
+   "hidden": 0,
+   "is_query_report": 1,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  },
+  {
+   "type": "Link",
+   "label": "Live Location Settings",
+   "link_type": "DocType",
+   "link_to": "Live Location Settings",
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "link_count": 0,
+   "dependencies": "",
+   "only_for": ""
+  }
+ ],
+ "roles": [
+  {
+   "role": "Live Location Manager"
+  },
+  {
+   "role": "Live Location Supervisor"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "creation": "2026-12-03 10:00:00.000000",
+ "modified": "2026-12-03 10:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "for_user": "",
+ "parent_page": "",
+ "restrict_to_domain": "",
+ "hide_custom": 0
+}

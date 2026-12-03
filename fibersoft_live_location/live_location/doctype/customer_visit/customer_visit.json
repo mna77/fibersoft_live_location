@@ -1,0 +1,427 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_main",
+  "naming_series",
+  "field_employee",
+  "employee_name",
+  "visit_date",
+  "cb_main1",
+  "party_type",
+  "customer",
+  "lead",
+  "party_name",
+  "cb_main2",
+  "status",
+  "territory",
+  "visit_plan",
+  "is_unplanned",
+  "sb_checkin",
+  "check_in_time",
+  "check_in_latitude",
+  "check_in_longitude",
+  "check_in_accuracy",
+  "cb_checkin1",
+  "check_out_time",
+  "check_out_latitude",
+  "check_out_longitude",
+  "duration_minutes",
+  "cb_checkin2",
+  "distance_from_customer_m",
+  "within_radius",
+  "location_tagged",
+  "sb_outcome",
+  "purpose",
+  "outcome",
+  "contact_person",
+  "cb_outcome1",
+  "order_amount",
+  "collection_amount",
+  "sales_order",
+  "cb_outcome2",
+  "next_follow_up",
+  "customer_rating",
+  "sb_notes",
+  "notes",
+  "photos",
+  "client_uuid"
+ ],
+ "fields": [
+  {
+   "collapsible": 0,
+   "fieldname": "sb_main",
+   "fieldtype": "Section Break",
+   "idx": 1
+  },
+  {
+   "default": "CV-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "idx": 2,
+   "label": "Series",
+   "options": "CV-.YYYY.-"
+  },
+  {
+   "fieldname": "field_employee",
+   "fieldtype": "Link",
+   "idx": 3,
+   "in_standard_filter": 1,
+   "label": "Field Employee",
+   "options": "Field Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "field_employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "idx": 4,
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "visit_date",
+   "fieldtype": "Date",
+   "idx": 5,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Visit Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_main1",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "default": "Customer",
+   "fieldname": "party_type",
+   "fieldtype": "Select",
+   "idx": 7,
+   "label": "Party Type",
+   "options": "Customer\nLead"
+  },
+  {
+   "depends_on": "eval:doc.party_type=='Customer'",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "idx": 8,
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval:doc.party_type=='Lead'",
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "idx": 9,
+   "label": "Lead",
+   "options": "Lead"
+  },
+  {
+   "fieldname": "party_name",
+   "fieldtype": "Data",
+   "idx": 10,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Party Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_main2",
+   "fieldtype": "Column Break",
+   "idx": 11
+  },
+  {
+   "default": "Checked In",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 12,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Checked In\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "idx": 13,
+   "in_standard_filter": 1,
+   "label": "Territory",
+   "options": "Territory"
+  },
+  {
+   "fieldname": "visit_plan",
+   "fieldtype": "Link",
+   "idx": 14,
+   "label": "Visit Plan",
+   "options": "Visit Plan"
+  },
+  {
+   "fieldname": "is_unplanned",
+   "fieldtype": "Check",
+   "idx": 15,
+   "label": "Unplanned Visit"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_checkin",
+   "fieldtype": "Section Break",
+   "idx": 16,
+   "label": "Check-in / Check-out"
+  },
+  {
+   "fieldname": "check_in_time",
+   "fieldtype": "Datetime",
+   "idx": 17,
+   "in_list_view": 1,
+   "label": "Check-in Time"
+  },
+  {
+   "fieldname": "check_in_latitude",
+   "fieldtype": "Float",
+   "idx": 18,
+   "label": "Check-in Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "check_in_longitude",
+   "fieldtype": "Float",
+   "idx": 19,
+   "label": "Check-in Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "check_in_accuracy",
+   "fieldtype": "Float",
+   "idx": 20,
+   "label": "Check-in Accuracy (m)"
+  },
+  {
+   "fieldname": "cb_checkin1",
+   "fieldtype": "Column Break",
+   "idx": 21
+  },
+  {
+   "fieldname": "check_out_time",
+   "fieldtype": "Datetime",
+   "idx": 22,
+   "label": "Check-out Time"
+  },
+  {
+   "fieldname": "check_out_latitude",
+   "fieldtype": "Float",
+   "idx": 23,
+   "label": "Check-out Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "check_out_longitude",
+   "fieldtype": "Float",
+   "idx": 24,
+   "label": "Check-out Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "duration_minutes",
+   "fieldtype": "Float",
+   "idx": 25,
+   "in_list_view": 1,
+   "label": "Duration (minutes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_checkin2",
+   "fieldtype": "Column Break",
+   "idx": 26
+  },
+  {
+   "fieldname": "distance_from_customer_m",
+   "fieldtype": "Float",
+   "idx": 27,
+   "label": "Distance From Customer (m)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "within_radius",
+   "fieldtype": "Check",
+   "idx": 28,
+   "label": "Within Check-in Radius",
+   "read_only": 1
+  },
+  {
+   "fieldname": "location_tagged",
+   "fieldtype": "Check",
+   "idx": 29,
+   "label": "Customer GPS Saved From This Visit",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_outcome",
+   "fieldtype": "Section Break",
+   "idx": 30,
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Data",
+   "idx": 31,
+   "label": "Purpose"
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Data",
+   "idx": 32,
+   "in_list_view": 1,
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "idx": 33,
+   "label": "Met With"
+  },
+  {
+   "fieldname": "cb_outcome1",
+   "fieldtype": "Column Break",
+   "idx": 34
+  },
+  {
+   "fieldname": "order_amount",
+   "fieldtype": "Currency",
+   "idx": 35,
+   "label": "Order Amount"
+  },
+  {
+   "fieldname": "collection_amount",
+   "fieldtype": "Currency",
+   "idx": 36,
+   "label": "Collection Amount"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "idx": 37,
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "fieldname": "cb_outcome2",
+   "fieldtype": "Column Break",
+   "idx": 38
+  },
+  {
+   "fieldname": "next_follow_up",
+   "fieldtype": "Date",
+   "idx": 39,
+   "label": "Next Follow-up"
+  },
+  {
+   "fieldname": "customer_rating",
+   "fieldtype": "Rating",
+   "idx": 40,
+   "label": "Customer Interest"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_notes",
+   "fieldtype": "Section Break",
+   "idx": 41,
+   "label": "Notes & Photos"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "idx": 42,
+   "label": "Visit Notes"
+  },
+  {
+   "fieldname": "photos",
+   "fieldtype": "Table",
+   "idx": 43,
+   "label": "Photos",
+   "options": "Customer Visit Photo"
+  },
+  {
+   "fieldname": "client_uuid",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "idx": 44,
+   "label": "Client UUID",
+   "no_copy": 1,
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Customer Visit",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Field Sales User",
+   "share": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "check_in_time",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "party_name",
+ "track_changes": 1
+}

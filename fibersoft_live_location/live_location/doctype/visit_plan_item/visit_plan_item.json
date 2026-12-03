@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sequence",
+  "customer",
+  "customer_name",
+  "planned_time",
+  "status",
+  "customer_visit",
+  "latitude",
+  "longitude",
+  "leg_distance_km",
+  "purpose",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "idx": 1,
+   "in_list_view": 1,
+   "label": "Seq"
+  },
+  {
+   "columns": 3,
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "idx": 2,
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "idx": 3,
+   "in_list_view": 1,
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "planned_time",
+   "fieldtype": "Time",
+   "idx": 4,
+   "in_list_view": 1,
+   "label": "Planned Time"
+  },
+  {
+   "columns": 1,
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 5,
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Pending\nVisited\nMissed\nSkipped"
+  },
+  {
+   "columns": 2,
+   "fieldname": "customer_visit",
+   "fieldtype": "Link",
+   "idx": 6,
+   "in_list_view": 1,
+   "label": "Customer Visit",
+   "options": "Customer Visit",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "customer.fll_latitude",
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "idx": 7,
+   "label": "Latitude",
+   "precision": "7",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "customer.fll_longitude",
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "idx": 8,
+   "label": "Longitude",
+   "precision": "7",
+   "read_only": 1
+  },
+  {
+   "fieldname": "leg_distance_km",
+   "fieldtype": "Float",
+   "idx": 9,
+   "label": "Leg Distance (km)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Data",
+   "idx": 10,
+   "label": "Purpose"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "idx": 11,
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Visit Plan Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_order": "DESC",
+ "states": []
+}

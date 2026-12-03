@@ -1,0 +1,440 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_main",
+  "naming_series",
+  "field_employee",
+  "employee_name",
+  "territory",
+  "cb_main1",
+  "session_date",
+  "status",
+  "attendance_status",
+  "cb_main2",
+  "start_time",
+  "end_time",
+  "late_minutes",
+  "sb_totals",
+  "total_distance_km",
+  "working_minutes",
+  "break_minutes",
+  "cb_totals1",
+  "moving_minutes",
+  "idle_minutes",
+  "longest_idle_minutes",
+  "cb_totals2",
+  "visits_count",
+  "stops_count",
+  "max_speed_kmh",
+  "cb_totals3",
+  "location_points",
+  "rejected_points",
+  "gps_compliance",
+  "sb_breaks",
+  "breaks",
+  "sb_gps",
+  "start_latitude",
+  "start_longitude",
+  "start_battery",
+  "cb_gps1",
+  "end_latitude",
+  "end_longitude",
+  "end_battery",
+  "cb_gps2",
+  "start_remarks",
+  "end_remarks",
+  "client_uuid",
+  "last_point_time",
+  "last_anchor"
+ ],
+ "fields": [
+  {
+   "collapsible": 0,
+   "fieldname": "sb_main",
+   "fieldtype": "Section Break",
+   "idx": 1
+  },
+  {
+   "default": "DS-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "idx": 2,
+   "label": "Series",
+   "options": "DS-.YYYY.-"
+  },
+  {
+   "fieldname": "field_employee",
+   "fieldtype": "Link",
+   "idx": 3,
+   "in_standard_filter": 1,
+   "label": "Field Employee",
+   "options": "Field Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "field_employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "idx": 4,
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "field_employee.territory",
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "idx": 5,
+   "in_standard_filter": 1,
+   "label": "Territory",
+   "options": "Territory",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_main1",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "fieldname": "session_date",
+   "fieldtype": "Date",
+   "idx": 7,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 8,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nOn Break\nCompleted\nAuto Closed"
+  },
+  {
+   "fieldname": "attendance_status",
+   "fieldtype": "Select",
+   "idx": 9,
+   "in_list_view": 1,
+   "label": "Attendance",
+   "options": "\nPresent\nLate\nHalf Day\nShort Day",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_main2",
+   "fieldtype": "Column Break",
+   "idx": 10
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Datetime",
+   "idx": 11,
+   "label": "Duty Start",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Datetime",
+   "idx": 12,
+   "label": "Duty End"
+  },
+  {
+   "fieldname": "late_minutes",
+   "fieldtype": "Int",
+   "idx": 13,
+   "label": "Late By (minutes)",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_totals",
+   "fieldtype": "Section Break",
+   "idx": 14,
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_distance_km",
+   "fieldtype": "Float",
+   "idx": 15,
+   "in_list_view": 1,
+   "label": "Distance (km)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "working_minutes",
+   "fieldtype": "Float",
+   "idx": 16,
+   "label": "Working Minutes",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "break_minutes",
+   "fieldtype": "Float",
+   "idx": 17,
+   "label": "Break Minutes",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_totals1",
+   "fieldtype": "Column Break",
+   "idx": 18
+  },
+  {
+   "fieldname": "moving_minutes",
+   "fieldtype": "Float",
+   "idx": 19,
+   "label": "Moving Minutes",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "idle_minutes",
+   "fieldtype": "Float",
+   "idx": 20,
+   "label": "Idle Minutes",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "longest_idle_minutes",
+   "fieldtype": "Float",
+   "idx": 21,
+   "label": "Longest Idle (minutes)",
+   "precision": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_totals2",
+   "fieldtype": "Column Break",
+   "idx": 22
+  },
+  {
+   "fieldname": "visits_count",
+   "fieldtype": "Int",
+   "idx": 23,
+   "label": "Visits",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stops_count",
+   "fieldtype": "Int",
+   "idx": 24,
+   "label": "Stops",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_speed_kmh",
+   "fieldtype": "Float",
+   "idx": 25,
+   "label": "Max Speed (km/h)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_totals3",
+   "fieldtype": "Column Break",
+   "idx": 26
+  },
+  {
+   "fieldname": "location_points",
+   "fieldtype": "Int",
+   "idx": 27,
+   "label": "GPS Points",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejected_points",
+   "fieldtype": "Int",
+   "idx": 28,
+   "label": "Rejected Points",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gps_compliance",
+   "fieldtype": "Percent",
+   "idx": 29,
+   "label": "GPS Compliance",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_breaks",
+   "fieldtype": "Section Break",
+   "idx": 30,
+   "label": "Breaks"
+  },
+  {
+   "fieldname": "breaks",
+   "fieldtype": "Table",
+   "idx": 31,
+   "label": "Breaks",
+   "options": "Duty Break"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_gps",
+   "fieldtype": "Section Break",
+   "idx": 32,
+   "label": "Start / End Location"
+  },
+  {
+   "fieldname": "start_latitude",
+   "fieldtype": "Float",
+   "idx": 33,
+   "label": "Start Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "start_longitude",
+   "fieldtype": "Float",
+   "idx": 34,
+   "label": "Start Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "start_battery",
+   "fieldtype": "Int",
+   "idx": 35,
+   "label": "Start Battery %"
+  },
+  {
+   "fieldname": "cb_gps1",
+   "fieldtype": "Column Break",
+   "idx": 36
+  },
+  {
+   "fieldname": "end_latitude",
+   "fieldtype": "Float",
+   "idx": 37,
+   "label": "End Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "end_longitude",
+   "fieldtype": "Float",
+   "idx": 38,
+   "label": "End Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "end_battery",
+   "fieldtype": "Int",
+   "idx": 39,
+   "label": "End Battery %"
+  },
+  {
+   "fieldname": "cb_gps2",
+   "fieldtype": "Column Break",
+   "idx": 40
+  },
+  {
+   "fieldname": "start_remarks",
+   "fieldtype": "Small Text",
+   "idx": 41,
+   "label": "Start Remarks"
+  },
+  {
+   "fieldname": "end_remarks",
+   "fieldtype": "Small Text",
+   "idx": 42,
+   "label": "End Remarks"
+  },
+  {
+   "fieldname": "client_uuid",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "idx": 43,
+   "label": "Client UUID",
+   "no_copy": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "last_point_time",
+   "fieldtype": "Datetime",
+   "hidden": 1,
+   "idx": 44,
+   "label": "Last Point Time"
+  },
+  {
+   "fieldname": "last_anchor",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "idx": 45,
+   "label": "Last Anchor"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Duty Session",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Field Sales User",
+   "share": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "start_time",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 0
+}

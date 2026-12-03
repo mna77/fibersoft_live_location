@@ -1,0 +1,194 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_main",
+  "naming_series",
+  "field_employee",
+  "employee_name",
+  "cb1",
+  "plan_date",
+  "status",
+  "cb2",
+  "route_optimized",
+  "planned_distance_km",
+  "completion",
+  "sb_items",
+  "items",
+  "notes"
+ ],
+ "fields": [
+  {
+   "collapsible": 0,
+   "fieldname": "sb_main",
+   "fieldtype": "Section Break",
+   "idx": 1
+  },
+  {
+   "default": "VP-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "idx": 2,
+   "label": "Series",
+   "options": "VP-.YYYY.-"
+  },
+  {
+   "fieldname": "field_employee",
+   "fieldtype": "Link",
+   "idx": 3,
+   "in_standard_filter": 1,
+   "label": "Field Employee",
+   "options": "Field Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "field_employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "idx": 4,
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "plan_date",
+   "fieldtype": "Date",
+   "idx": 6,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Plan Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Planned",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 7,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Planned\nIn Progress\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 8
+  },
+  {
+   "fieldname": "route_optimized",
+   "fieldtype": "Check",
+   "idx": 9,
+   "label": "Route Optimised",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_distance_km",
+   "fieldtype": "Float",
+   "idx": 10,
+   "label": "Planned Distance (km)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completion",
+   "fieldtype": "Percent",
+   "idx": 11,
+   "in_list_view": 1,
+   "label": "Completion",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_items",
+   "fieldtype": "Section Break",
+   "idx": 12,
+   "label": "Customers To Visit"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "idx": 13,
+   "label": "Customers",
+   "options": "Visit Plan Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "idx": 14,
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Visit Plan",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Field Sales User",
+   "share": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "plan_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}

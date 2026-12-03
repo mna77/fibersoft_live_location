@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "photo",
+  "caption",
+  "captured_at",
+  "latitude",
+  "longitude",
+  "client_uuid"
+ ],
+ "fields": [
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "idx": 1,
+   "in_list_view": 1,
+   "label": "Photo"
+  },
+  {
+   "fieldname": "caption",
+   "fieldtype": "Data",
+   "idx": 2,
+   "in_list_view": 1,
+   "label": "Caption"
+  },
+  {
+   "fieldname": "captured_at",
+   "fieldtype": "Datetime",
+   "idx": 3,
+   "in_list_view": 1,
+   "label": "Captured At"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "idx": 4,
+   "label": "Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "idx": 5,
+   "label": "Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "client_uuid",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "idx": 6,
+   "label": "Client UUID"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Customer Visit Photo",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_order": "DESC",
+ "states": []
+}

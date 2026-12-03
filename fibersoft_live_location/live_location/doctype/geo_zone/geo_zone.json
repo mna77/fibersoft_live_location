@@ -1,0 +1,237 @@
+{
+ "actions": [],
+ "autoname": "field:zone_name",
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_main",
+  "zone_name",
+  "zone_type",
+  "territory",
+  "cb1",
+  "enabled",
+  "color",
+  "alert_on_entry",
+  "alert_on_exit",
+  "sb_shape",
+  "shape",
+  "center_latitude",
+  "center_longitude",
+  "radius_m",
+  "zone_map",
+  "area_sq_km",
+  "sb_geojson",
+  "geojson",
+  "sb_emp",
+  "employees"
+ ],
+ "fields": [
+  {
+   "collapsible": 0,
+   "fieldname": "sb_main",
+   "fieldtype": "Section Break",
+   "idx": 1
+  },
+  {
+   "fieldname": "zone_name",
+   "fieldtype": "Data",
+   "idx": 2,
+   "label": "Zone Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Sales Territory",
+   "fieldname": "zone_type",
+   "fieldtype": "Select",
+   "idx": 3,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Zone Type",
+   "options": "Sales Territory\nCustomer Cluster\nOffice\nWarehouse\nRestricted"
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "idx": 4,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Territory",
+   "options": "Territory"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "idx": 6,
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "default": "#2563eb",
+   "fieldname": "color",
+   "fieldtype": "Color",
+   "idx": 7,
+   "label": "Colour"
+  },
+  {
+   "fieldname": "alert_on_entry",
+   "fieldtype": "Check",
+   "idx": 8,
+   "label": "Alert On Entry"
+  },
+  {
+   "fieldname": "alert_on_exit",
+   "fieldtype": "Check",
+   "idx": 9,
+   "label": "Alert On Exit"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_shape",
+   "fieldtype": "Section Break",
+   "idx": 10,
+   "label": "Shape"
+  },
+  {
+   "default": "Polygon",
+   "fieldname": "shape",
+   "fieldtype": "Select",
+   "idx": 11,
+   "label": "Shape",
+   "options": "Polygon\nCircle"
+  },
+  {
+   "depends_on": "eval:doc.shape=='Circle'",
+   "fieldname": "center_latitude",
+   "fieldtype": "Float",
+   "idx": 12,
+   "label": "Centre Latitude",
+   "precision": "7"
+  },
+  {
+   "depends_on": "eval:doc.shape=='Circle'",
+   "fieldname": "center_longitude",
+   "fieldtype": "Float",
+   "idx": 13,
+   "label": "Centre Longitude",
+   "precision": "7"
+  },
+  {
+   "depends_on": "eval:doc.shape=='Circle'",
+   "fieldname": "radius_m",
+   "fieldtype": "Float",
+   "idx": 14,
+   "label": "Radius (m)"
+  },
+  {
+   "fieldname": "zone_map",
+   "fieldtype": "HTML",
+   "idx": 15,
+   "label": "Zone Map"
+  },
+  {
+   "fieldname": "area_sq_km",
+   "fieldtype": "Float",
+   "idx": 16,
+   "label": "Area (sq km)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_geojson",
+   "fieldtype": "Section Break",
+   "idx": 17,
+   "label": "Polygon Data"
+  },
+  {
+   "description": "Filled automatically when you draw on the map.",
+   "fieldname": "geojson",
+   "fieldtype": "Code",
+   "idx": 18,
+   "label": "Polygon (GeoJSON)",
+   "options": "JSON"
+  },
+  {
+   "collapsible": 0,
+   "description": "Leave empty to apply to everyone.",
+   "fieldname": "sb_emp",
+   "fieldtype": "Section Break",
+   "idx": 19,
+   "label": "Applies To"
+  },
+  {
+   "fieldname": "employees",
+   "fieldtype": "Table",
+   "idx": 20,
+   "label": "Employees",
+   "options": "Geo Zone Employee"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Geo Zone",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Field Sales User",
+   "share": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

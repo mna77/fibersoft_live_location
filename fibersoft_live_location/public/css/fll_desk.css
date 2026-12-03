@@ -1,0 +1,8 @@
+.fll-toast { color: inherit !important; text-decoration: none !important; }
+.fll-form-map { height: 320px; border-radius: 10px; border: 1px solid var(--border-color, #e5e7eb); isolation: isolate; z-index: 0; margin-bottom: 8px; }
+.fll-form-map-help { font-size: 11px; color: var(--text-muted, #64748b); margin-bottom: 10px; }
+/* Leaflet image paths (CSS may be injected inline, which breaks its relative urls) */
+.leaflet-control-layers-toggle { background-image: url(/assets/fibersoft_live_location/vendor/leaflet/images/layers.png) !important; }
+.leaflet-retina .leaflet-control-layers-toggle { background-image: url(/assets/fibersoft_live_location/vendor/leaflet/images/layers-2x.png) !important; background-size: 26px 26px; }
+.leaflet-draw-toolbar a { background-image: url(/assets/fibersoft_live_location/vendor/leaflet-draw/images/spritesheet.png) !important; }
+.leaflet-retina .leaflet-draw-toolbar a { background-image: url(/assets/fibersoft_live_location/vendor/leaflet-draw/images/spritesheet-2x.png) !important; background-size: 300px 30px; }

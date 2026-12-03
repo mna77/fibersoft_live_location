@@ -1,0 +1,614 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tracking_tab",
+  "sb_tracking",
+  "tracking_interval_seconds",
+  "distance_filter_meters",
+  "heartbeat_interval_seconds",
+  "cb_tracking1",
+  "max_accuracy_meters",
+  "max_speed_kmh",
+  "min_movement_meters",
+  "cb_tracking2",
+  "sync_interval_seconds",
+  "sync_batch_size",
+  "track_only_on_duty",
+  "allow_mock_locations",
+  "bind_to_device",
+  "hours_tab",
+  "sb_hours",
+  "work_start_time",
+  "work_end_time",
+  "late_grace_minutes",
+  "cb_hours1",
+  "full_day_hours",
+  "half_day_hours",
+  "auto_close_after_hours",
+  "cb_hours2",
+  "working_days",
+  "create_employee_checkin",
+  "break_types",
+  "visits_tab",
+  "sb_visits",
+  "checkin_radius_meters",
+  "enforce_checkin_radius",
+  "auto_tag_customer_location",
+  "cb_visits1",
+  "require_photo_on_checkout",
+  "max_photos_per_visit",
+  "long_visit_minutes",
+  "cb_visits2",
+  "nearby_radius_km",
+  "visit_purposes",
+  "visit_outcomes",
+  "alerts_tab",
+  "sb_alerts",
+  "enable_alerts",
+  "idle_minutes",
+  "offline_minutes",
+  "cb_alerts1",
+  "low_battery_percent",
+  "alert_cooldown_minutes",
+  "stop_minutes",
+  "cb_alerts2",
+  "notify_supervisor",
+  "notify_managers",
+  "alert_on_zone_change",
+  "map_tab",
+  "sb_map",
+  "tile_url",
+  "tile_attribution",
+  "cb_map1",
+  "default_latitude",
+  "default_longitude",
+  "default_zoom",
+  "cb_map2",
+  "dashboard_refresh_seconds",
+  "app_title",
+  "brand_color",
+  "data_tab",
+  "sb_data",
+  "location_retention_days",
+  "allowance_per_km",
+  "cb_data1",
+  "settings_version"
+ ],
+ "fields": [
+  {
+   "fieldname": "tracking_tab",
+   "fieldtype": "Tab Break",
+   "idx": 1,
+   "label": "Tracking"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_tracking",
+   "fieldtype": "Section Break",
+   "idx": 2,
+   "label": "GPS Tracking"
+  },
+  {
+   "default": "30",
+   "description": "How often the phone records a point while moving.",
+   "fieldname": "tracking_interval_seconds",
+   "fieldtype": "Int",
+   "idx": 3,
+   "label": "Tracking Interval (seconds)"
+  },
+  {
+   "default": "20",
+   "description": "Minimum movement before the phone records a new point.",
+   "fieldname": "distance_filter_meters",
+   "fieldtype": "Int",
+   "idx": 4,
+   "label": "Distance Filter (meters)"
+  },
+  {
+   "default": "180",
+   "description": "A point is still sent this often while standing still, so the employee does not look offline.",
+   "fieldname": "heartbeat_interval_seconds",
+   "fieldtype": "Int",
+   "idx": 5,
+   "label": "Stationary Heartbeat (seconds)"
+  },
+  {
+   "fieldname": "cb_tracking1",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "default": "100",
+   "fieldname": "max_accuracy_meters",
+   "fieldtype": "Int",
+   "idx": 7,
+   "label": "Reject Points Less Accurate Than (meters)"
+  },
+  {
+   "default": "180",
+   "fieldname": "max_speed_kmh",
+   "fieldtype": "Int",
+   "idx": 8,
+   "label": "Reject Jumps Faster Than (km/h)"
+  },
+  {
+   "default": "15",
+   "description": "Movement smaller than this is treated as standing still (removes jitter from distance).",
+   "fieldname": "min_movement_meters",
+   "fieldtype": "Int",
+   "idx": 9,
+   "label": "Ignore GPS Drift Under (meters)"
+  },
+  {
+   "fieldname": "cb_tracking2",
+   "fieldtype": "Column Break",
+   "idx": 10
+  },
+  {
+   "default": "60",
+   "fieldname": "sync_interval_seconds",
+   "fieldtype": "Int",
+   "idx": 11,
+   "label": "Phone Sync Interval (seconds)"
+  },
+  {
+   "default": "200",
+   "fieldname": "sync_batch_size",
+   "fieldtype": "Int",
+   "idx": 12,
+   "label": "Sync Batch Size"
+  },
+  {
+   "default": "1",
+   "description": "Recommended for employee privacy. Phones stop tracking when duty ends.",
+   "fieldname": "track_only_on_duty",
+   "fieldtype": "Check",
+   "idx": 13,
+   "label": "Track Only While On Duty"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_mock_locations",
+   "fieldtype": "Check",
+   "idx": 14,
+   "label": "Accept Fake (Mock) GPS Locations"
+  },
+  {
+   "default": "1",
+   "description": "Stops colleagues logging in for each other. Managers can reset the device on the Field Employee form.",
+   "fieldname": "bind_to_device",
+   "fieldtype": "Check",
+   "idx": 15,
+   "label": "Lock Each Employee To One Phone"
+  },
+  {
+   "fieldname": "hours_tab",
+   "fieldtype": "Tab Break",
+   "idx": 16,
+   "label": "Working Hours"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_hours",
+   "fieldtype": "Section Break",
+   "idx": 17,
+   "label": "Working Hours & Attendance"
+  },
+  {
+   "default": "09:00:00",
+   "fieldname": "work_start_time",
+   "fieldtype": "Time",
+   "idx": 18,
+   "label": "Work Start Time"
+  },
+  {
+   "default": "18:00:00",
+   "fieldname": "work_end_time",
+   "fieldtype": "Time",
+   "idx": 19,
+   "label": "Work End Time"
+  },
+  {
+   "default": "15",
+   "fieldname": "late_grace_minutes",
+   "fieldtype": "Int",
+   "idx": 20,
+   "label": "Late Start Grace (minutes)"
+  },
+  {
+   "fieldname": "cb_hours1",
+   "fieldtype": "Column Break",
+   "idx": 21
+  },
+  {
+   "default": "8",
+   "fieldname": "full_day_hours",
+   "fieldtype": "Float",
+   "idx": 22,
+   "label": "Full Day Hours"
+  },
+  {
+   "default": "4",
+   "fieldname": "half_day_hours",
+   "fieldtype": "Float",
+   "idx": 23,
+   "label": "Half Day Hours"
+  },
+  {
+   "default": "16",
+   "description": "Duty left open longer than this is closed automatically.",
+   "fieldname": "auto_close_after_hours",
+   "fieldtype": "Int",
+   "idx": 24,
+   "label": "Auto-close Duty After (hours)"
+  },
+  {
+   "fieldname": "cb_hours2",
+   "fieldtype": "Column Break",
+   "idx": 25
+  },
+  {
+   "default": "Mon,Tue,Wed,Thu,Fri,Sat",
+   "description": "Comma separated: Mon,Tue,Wed,Thu,Fri,Sat,Sun",
+   "fieldname": "working_days",
+   "fieldtype": "Data",
+   "idx": 26,
+   "label": "Working Days"
+  },
+  {
+   "default": "0",
+   "description": "Adds IN/OUT Employee Checkin records with GPS when HRMS is installed.",
+   "fieldname": "create_employee_checkin",
+   "fieldtype": "Check",
+   "idx": 27,
+   "label": "Create HR Employee Checkin On Duty Start/End"
+  },
+  {
+   "default": "Lunch\nPrayer\nTea\nVehicle\nPersonal",
+   "description": "One per line. Shown on the phone.",
+   "fieldname": "break_types",
+   "fieldtype": "Small Text",
+   "idx": 28,
+   "label": "Break Types"
+  },
+  {
+   "fieldname": "visits_tab",
+   "fieldtype": "Tab Break",
+   "idx": 29,
+   "label": "Customer Visits"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_visits",
+   "fieldtype": "Section Break",
+   "idx": 30,
+   "label": "Visits"
+  },
+  {
+   "default": "200",
+   "fieldname": "checkin_radius_meters",
+   "fieldtype": "Int",
+   "idx": 31,
+   "label": "Check-in Radius (meters)"
+  },
+  {
+   "default": "0",
+   "description": "When off, out-of-radius check-ins are allowed but flagged.",
+   "fieldname": "enforce_checkin_radius",
+   "fieldtype": "Check",
+   "idx": 32,
+   "label": "Block Check-in Outside Radius"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_tag_customer_location",
+   "fieldtype": "Check",
+   "idx": 33,
+   "label": "Save Customer GPS On First Check-in"
+  },
+  {
+   "fieldname": "cb_visits1",
+   "fieldtype": "Column Break",
+   "idx": 34
+  },
+  {
+   "default": "0",
+   "fieldname": "require_photo_on_checkout",
+   "fieldtype": "Check",
+   "idx": 35,
+   "label": "Require Photo On Check-out"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_photos_per_visit",
+   "fieldtype": "Int",
+   "idx": 36,
+   "label": "Max Photos Per Visit"
+  },
+  {
+   "default": "90",
+   "fieldname": "long_visit_minutes",
+   "fieldtype": "Int",
+   "idx": 37,
+   "label": "Long Visit Alert (minutes)"
+  },
+  {
+   "fieldname": "cb_visits2",
+   "fieldtype": "Column Break",
+   "idx": 38
+  },
+  {
+   "default": "3",
+   "fieldname": "nearby_radius_km",
+   "fieldtype": "Float",
+   "idx": 39,
+   "label": "Nearby Customers Radius (km)"
+  },
+  {
+   "default": "Sales Call\nOrder Booking\nPayment Collection\nDelivery Follow-up\nComplaint\nNew Customer\nMerchandising\nOther",
+   "fieldname": "visit_purposes",
+   "fieldtype": "Small Text",
+   "idx": 40,
+   "label": "Visit Purposes"
+  },
+  {
+   "default": "Order Received\nPayment Received\nFollow-up Needed\nNot Interested\nCustomer Not Available\nOther",
+   "fieldname": "visit_outcomes",
+   "fieldtype": "Small Text",
+   "idx": 41,
+   "label": "Visit Outcomes"
+  },
+  {
+   "fieldname": "alerts_tab",
+   "fieldtype": "Tab Break",
+   "idx": 42,
+   "label": "Alerts"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_alerts",
+   "fieldtype": "Section Break",
+   "idx": 43,
+   "label": "Alerts"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_alerts",
+   "fieldtype": "Check",
+   "idx": 44,
+   "label": "Enable Alerts"
+  },
+  {
+   "default": "25",
+   "description": "Stationary on duty, not on a visit or break.",
+   "fieldname": "idle_minutes",
+   "fieldtype": "Int",
+   "idx": 45,
+   "label": "Idle Alert After (minutes)"
+  },
+  {
+   "default": "15",
+   "fieldname": "offline_minutes",
+   "fieldtype": "Int",
+   "idx": 46,
+   "label": "GPS Offline Alert After (minutes)"
+  },
+  {
+   "fieldname": "cb_alerts1",
+   "fieldtype": "Column Break",
+   "idx": 47
+  },
+  {
+   "default": "15",
+   "fieldname": "low_battery_percent",
+   "fieldtype": "Int",
+   "idx": 48,
+   "label": "Low Battery Alert (%)"
+  },
+  {
+   "default": "60",
+   "fieldname": "alert_cooldown_minutes",
+   "fieldtype": "Int",
+   "idx": 49,
+   "label": "Repeat Same Alert After (minutes)"
+  },
+  {
+   "default": "5",
+   "fieldname": "stop_minutes",
+   "fieldtype": "Int",
+   "idx": 50,
+   "label": "Count A Stop After (minutes)"
+  },
+  {
+   "fieldname": "cb_alerts2",
+   "fieldtype": "Column Break",
+   "idx": 51
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_supervisor",
+   "fieldtype": "Check",
+   "idx": 52,
+   "label": "Notify Supervisor"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_managers",
+   "fieldtype": "Check",
+   "idx": 53,
+   "label": "Notify Live Location Managers"
+  },
+  {
+   "default": "1",
+   "fieldname": "alert_on_zone_change",
+   "fieldtype": "Check",
+   "idx": 54,
+   "label": "Zone Entry/Exit Alerts"
+  },
+  {
+   "fieldname": "map_tab",
+   "fieldtype": "Tab Break",
+   "idx": 55,
+   "label": "Map & Display"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_map",
+   "fieldtype": "Section Break",
+   "idx": 56,
+   "label": "Map"
+  },
+  {
+   "default": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+   "fieldname": "tile_url",
+   "fieldtype": "Data",
+   "idx": 57,
+   "label": "Map Tile URL"
+  },
+  {
+   "default": "&copy; OpenStreetMap contributors &copy; CARTO",
+   "fieldname": "tile_attribution",
+   "fieldtype": "Data",
+   "idx": 58,
+   "label": "Map Attribution"
+  },
+  {
+   "fieldname": "cb_map1",
+   "fieldtype": "Column Break",
+   "idx": 59
+  },
+  {
+   "default": "32.1877",
+   "fieldname": "default_latitude",
+   "fieldtype": "Float",
+   "idx": 60,
+   "label": "Default Map Latitude",
+   "precision": "7"
+  },
+  {
+   "default": "74.1945",
+   "fieldname": "default_longitude",
+   "fieldtype": "Float",
+   "idx": 61,
+   "label": "Default Map Longitude",
+   "precision": "7"
+  },
+  {
+   "default": "12",
+   "fieldname": "default_zoom",
+   "fieldtype": "Int",
+   "idx": 62,
+   "label": "Default Zoom"
+  },
+  {
+   "fieldname": "cb_map2",
+   "fieldtype": "Column Break",
+   "idx": 63
+  },
+  {
+   "default": "45",
+   "description": "Live updates are pushed instantly; this polling is only a safety net.",
+   "fieldname": "dashboard_refresh_seconds",
+   "fieldtype": "Int",
+   "idx": 64,
+   "label": "Dashboard Fallback Refresh (seconds)"
+  },
+  {
+   "default": "Fibersoft Live Location",
+   "fieldname": "app_title",
+   "fieldtype": "Data",
+   "idx": 65,
+   "label": "App Title"
+  },
+  {
+   "default": "#2563eb",
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "idx": 66,
+   "label": "Brand Colour"
+  },
+  {
+   "fieldname": "data_tab",
+   "fieldtype": "Tab Break",
+   "idx": 67,
+   "label": "Data & Allowance"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_data",
+   "fieldtype": "Section Break",
+   "idx": 68,
+   "label": "Data Retention & Travel Allowance"
+  },
+  {
+   "default": "180",
+   "description": "Older raw points are deleted nightly. Duty totals and visits are kept.",
+   "fieldname": "location_retention_days",
+   "fieldtype": "Int",
+   "idx": 69,
+   "label": "Keep Raw GPS Points (days)"
+  },
+  {
+   "default": "0",
+   "fieldname": "allowance_per_km",
+   "fieldtype": "Currency",
+   "idx": 70,
+   "label": "Travel Allowance Per Km"
+  },
+  {
+   "fieldname": "cb_data1",
+   "fieldtype": "Column Break",
+   "idx": 71
+  },
+  {
+   "description": "Phones reload settings when this changes.",
+   "fieldname": "settings_version",
+   "fieldtype": "Data",
+   "idx": 72,
+   "label": "Settings Version",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Live Location Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

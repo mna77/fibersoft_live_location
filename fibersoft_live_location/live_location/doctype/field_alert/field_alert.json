@@ -1,0 +1,234 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_main",
+  "naming_series",
+  "field_employee",
+  "employee_name",
+  "alert_type",
+  "cb1",
+  "severity",
+  "alert_time",
+  "status",
+  "cb2",
+  "acknowledged_by",
+  "acknowledged_on",
+  "sb_detail",
+  "message",
+  "latitude",
+  "longitude",
+  "cb3",
+  "reference_doctype",
+  "reference_name",
+  "dedupe_key"
+ ],
+ "fields": [
+  {
+   "collapsible": 0,
+   "fieldname": "sb_main",
+   "fieldtype": "Section Break",
+   "idx": 1
+  },
+  {
+   "default": "FA-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "idx": 2,
+   "label": "Series",
+   "options": "FA-.YYYY.-"
+  },
+  {
+   "fieldname": "field_employee",
+   "fieldtype": "Link",
+   "idx": 3,
+   "in_standard_filter": 1,
+   "label": "Field Employee",
+   "options": "Field Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "field_employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "idx": 4,
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "alert_type",
+   "fieldtype": "Select",
+   "idx": 5,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Alert Type",
+   "options": "Idle\nGPS Offline\nGPS Disabled\nLow Battery\nFake GPS\nZone Entry\nZone Exit\nMissed Visit\nLate Duty Start\nLong Visit\nOut Of Radius Check-in\nDuty Auto Closed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "default": "Warning",
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "idx": 7,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Severity",
+   "options": "Info\nWarning\nCritical"
+  },
+  {
+   "fieldname": "alert_time",
+   "fieldtype": "Datetime",
+   "idx": 8,
+   "in_list_view": 1,
+   "label": "Alert Time",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "idx": 9,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nAcknowledged\nResolved"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "idx": 10
+  },
+  {
+   "fieldname": "acknowledged_by",
+   "fieldtype": "Link",
+   "idx": 11,
+   "label": "Acknowledged By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acknowledged_on",
+   "fieldtype": "Datetime",
+   "idx": 12,
+   "label": "Acknowledged On",
+   "read_only": 1
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_detail",
+   "fieldtype": "Section Break",
+   "idx": 13,
+   "label": "Detail"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "idx": 14,
+   "label": "Message"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "idx": 15,
+   "label": "Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "idx": 16,
+   "label": "Longitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break",
+   "idx": 17
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "idx": 18,
+   "label": "Reference Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "idx": 19,
+   "label": "Reference",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "dedupe_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "idx": 20,
+   "label": "Dedupe Key",
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Field Alert",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Supervisor",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "alert_time",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "alert_type"
+}

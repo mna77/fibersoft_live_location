@@ -1,0 +1,472 @@
+{
+ "actions": [],
+ "autoname": "field:employee",
+ "creation": "2026-12-03 10:00:00.000000",
+ "custom": 0,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_main",
+  "employee",
+  "employee_name",
+  "user",
+  "image",
+  "cb_main1",
+  "company",
+  "department",
+  "mobile_no",
+  "cb_main2",
+  "tracking_enabled",
+  "supervisor",
+  "sb_sales",
+  "sales_person",
+  "territory",
+  "cb_sales1",
+  "daily_visit_target",
+  "monthly_sales_target",
+  "cb_sales2",
+  "home_latitude",
+  "home_longitude",
+  "sb_live",
+  "current_status",
+  "current_session",
+  "current_visit",
+  "current_zones",
+  "cb_live1",
+  "last_latitude",
+  "last_longitude",
+  "last_accuracy",
+  "last_speed",
+  "cb_live2",
+  "last_location_time",
+  "last_ping",
+  "last_battery",
+  "last_is_charging",
+  "last_network",
+  "gps_enabled",
+  "sb_device",
+  "device_id",
+  "device_model",
+  "cb_device1",
+  "os_version",
+  "app_version",
+  "last_login"
+ ],
+ "fields": [
+  {
+   "collapsible": 0,
+   "fieldname": "sb_main",
+   "fieldtype": "Section Break",
+   "idx": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "idx": 2,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "idx": 3,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.user_id",
+   "fetch_if_empty": 1,
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "idx": 4,
+   "label": "User (Phone Login)",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "employee.image",
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "idx": 5,
+   "label": "Image"
+  },
+  {
+   "fieldname": "cb_main1",
+   "fieldtype": "Column Break",
+   "idx": 6
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "idx": 7,
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "idx": 8,
+   "label": "Department",
+   "options": "Department",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.cell_number",
+   "fetch_if_empty": 1,
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "idx": 9,
+   "label": "Mobile No",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "cb_main2",
+   "fieldtype": "Column Break",
+   "idx": 10
+  },
+  {
+   "default": "1",
+   "fieldname": "tracking_enabled",
+   "fieldtype": "Check",
+   "idx": 11,
+   "in_list_view": 1,
+   "label": "Tracking Enabled"
+  },
+  {
+   "description": "Supervisor sees this employee on the dashboard and receives alerts.",
+   "fieldname": "supervisor",
+   "fieldtype": "Link",
+   "idx": 12,
+   "in_standard_filter": 1,
+   "label": "Supervisor (User)",
+   "options": "User"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_sales",
+   "fieldtype": "Section Break",
+   "idx": 13,
+   "label": "Sales & Territory"
+  },
+  {
+   "description": "Used for sales performance from invoices.",
+   "fieldname": "sales_person",
+   "fieldtype": "Link",
+   "idx": 14,
+   "label": "Sales Person",
+   "options": "Sales Person"
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "idx": 15,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Territory",
+   "options": "Territory"
+  },
+  {
+   "fieldname": "cb_sales1",
+   "fieldtype": "Column Break",
+   "idx": 16
+  },
+  {
+   "default": "8",
+   "fieldname": "daily_visit_target",
+   "fieldtype": "Int",
+   "idx": 17,
+   "label": "Daily Visit Target"
+  },
+  {
+   "fieldname": "monthly_sales_target",
+   "fieldtype": "Currency",
+   "idx": 18,
+   "label": "Monthly Sales Target"
+  },
+  {
+   "fieldname": "cb_sales2",
+   "fieldtype": "Column Break",
+   "idx": 19
+  },
+  {
+   "description": "Office/home. Used as the start of optimised routes.",
+   "fieldname": "home_latitude",
+   "fieldtype": "Float",
+   "idx": 20,
+   "label": "Start Point Latitude",
+   "precision": "7"
+  },
+  {
+   "fieldname": "home_longitude",
+   "fieldtype": "Float",
+   "idx": 21,
+   "label": "Start Point Longitude",
+   "precision": "7"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "sb_live",
+   "fieldtype": "Section Break",
+   "idx": 22,
+   "label": "Live Status"
+  },
+  {
+   "default": "Off Duty",
+   "fieldname": "current_status",
+   "fieldtype": "Select",
+   "idx": 23,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Current Status",
+   "options": "Off Duty\nOn Duty\nOn Break\nOn Visit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_session",
+   "fieldtype": "Link",
+   "idx": 24,
+   "label": "Current Duty Session",
+   "options": "Duty Session",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_visit",
+   "fieldtype": "Link",
+   "idx": 25,
+   "label": "Current Visit",
+   "options": "Customer Visit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_zones",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "idx": 26,
+   "label": "Current Zones",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_live1",
+   "fieldtype": "Column Break",
+   "idx": 27
+  },
+  {
+   "fieldname": "last_latitude",
+   "fieldtype": "Float",
+   "idx": 28,
+   "label": "Last Latitude",
+   "precision": "7",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_longitude",
+   "fieldtype": "Float",
+   "idx": 29,
+   "label": "Last Longitude",
+   "precision": "7",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_accuracy",
+   "fieldtype": "Float",
+   "idx": 30,
+   "label": "Last Accuracy (m)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_speed",
+   "fieldtype": "Float",
+   "idx": 31,
+   "label": "Last Speed (km/h)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_live2",
+   "fieldtype": "Column Break",
+   "idx": 32
+  },
+  {
+   "fieldname": "last_location_time",
+   "fieldtype": "Datetime",
+   "idx": 33,
+   "label": "Last Location Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_ping",
+   "fieldtype": "Datetime",
+   "idx": 34,
+   "label": "Last Phone Ping",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_battery",
+   "fieldtype": "Int",
+   "idx": 35,
+   "label": "Battery %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_is_charging",
+   "fieldtype": "Check",
+   "idx": 36,
+   "label": "Charging",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_network",
+   "fieldtype": "Data",
+   "idx": 37,
+   "label": "Network",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "gps_enabled",
+   "fieldtype": "Check",
+   "idx": 38,
+   "label": "Phone GPS On",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_device",
+   "fieldtype": "Section Break",
+   "idx": 39,
+   "label": "Phone"
+  },
+  {
+   "fieldname": "device_id",
+   "fieldtype": "Data",
+   "idx": 40,
+   "label": "Device ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "device_model",
+   "fieldtype": "Data",
+   "idx": 41,
+   "label": "Device Model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_device1",
+   "fieldtype": "Column Break",
+   "idx": 42
+  },
+  {
+   "fieldname": "os_version",
+   "fieldtype": "Data",
+   "idx": 43,
+   "label": "OS Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "app_version",
+   "fieldtype": "Data",
+   "idx": 44,
+   "label": "App Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_login",
+   "fieldtype": "Datetime",
+   "idx": 45,
+   "label": "Last Phone Login",
+   "read_only": 1
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 0,
+ "links": [
+  {
+   "group": "Activity",
+   "link_doctype": "Duty Session",
+   "link_fieldname": "field_employee"
+  },
+  {
+   "group": "Activity",
+   "link_doctype": "Customer Visit",
+   "link_fieldname": "field_employee"
+  },
+  {
+   "group": "Activity",
+   "link_doctype": "Visit Plan",
+   "link_fieldname": "field_employee"
+  },
+  {
+   "group": "Activity",
+   "link_doctype": "Field Alert",
+   "link_fieldname": "field_employee"
+  }
+ ],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Live Location",
+ "name": "Field Employee",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Live Location Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Field Sales User",
+   "share": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "employee_name,territory",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}
